@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="stylesheet.css">
-    <script type="text/javascript" src="script.js"></script>
+    <script type="text/javascript" src="script.js" defer></script>
     <title>Rock+Paper+Scissors</title>
 </head>
 <body>
     <div class="container">
         <div class="round_container">
-            <h1 id="round">Round </h1>
-            <h2><span id="win"></span>-<span id="loss"></span>-<span id="tie"></span></h2>
+            <h1 id="round">Welcome to RPS </h1>
+            <h2>Human: <span id="human-wins">0</span> * HAL: <span id="hal-wins">0</span>
         </div>
         <div class="button_container">
-            <button class="selectors" onclick="buttonSelected('rock')">Rock</button>
-            <button class="selectors" onclick="buttonSelected('paper')">Paper</button>
-            <button class="selectors" onclick="buttonSelected('scissor')">Scissors</button>
+            <button class="selectors" id="rock">Rock</button>
+            <button class="selectors" id="paper">Paper</button>
+            <button class="selectors" id="scissor">Scissors</button>
         </div>
         <div class="response_labels">
             <div class="left">

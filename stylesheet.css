@@ -70,20 +70,19 @@ h1, h2 {
 }
 
 .choice {
-    border-color: blue;
+    border-color: black;
     margin-left: 20px;
 }
 
 .response {
-    border-color: red;
+    border-color: black;
     margin-left: 20px;
 }
 
 .outcome {
     display: flex;
-    border-color: green;
+    border-color: black;
     margin-left: 20px;
-    height: 50px;
     justify-content: center;
     align-items: center;
     text-align: center;

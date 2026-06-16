@@ -8,9 +8,18 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-    return prompt("Select Rock+Paper+Scissors");
-}
+let container = document.querySelector('.button_container');
+var buttonClick = container.addEventListener("click", function(event) {
+    
+    var target = event.target;
+    var handler;
+    if (target.nodeName == "BUTTON" && (handler = target.getAttribute('id'))) {
+        if (!isMidGame()) {
+            newGame();
+        } 
+        playGame(handler);
+    }
+});
 
 function getLabel(labelString) {
     let label = document.getElementById(labelString);
@@ -24,42 +33,27 @@ function getLabel(labelString) {
 
 function setLabel(label, message) {
     let choiceLabel = document.getElementById(label);
-
-    if (label === "round") {
-        choiceLabel.textContent = "Round " + message;
-    } else {
-        choiceLabel.textContent = message;
-    }
+    choiceLabel.textContent = message;
 }
 
 function buttonSelected(humanChoice) {
-    if (!isMidGame()) {
-        newGame();
-    } else {
-        setLabel("round", getLabel('round') + 1);
-    }
-    playGame(humanChoice);
+   
 }
 
 function newGame() {
-    setLabel("round", 1);
-    setLabel("win", 0);
-    setLabel("loss", 0);
-    setLabel("tie", 0);
+    setLabel("round", "Welcome to RPS");
+    setLabel("human-wins", 0);
+    setLabel("hal-wins", 0);
 }
 
 function isMidGame() {
-    let isMid = document.getElementById("round");
-    let midText = isMid.textContent;
-    
-    let roundNum = Number.parseInt(midText[midText.length-1]);
+    let humanScore = getLabel('human-wins');
+    let computerScore = getLabel('hal-wins');
 
-    if (Number.isNaN(roundNum)) {
-        return false
-    } else if (roundNum === 5) {
+    if (humanScore == 5 || computerScore == 5) {
         return false;
     } else {
-        return true;
+        return true
     }
 }
 
@@ -88,48 +82,44 @@ function playRound(computerChoice, humanChoice) {
 }
 
 function playGame(humanChoice) {
-    let round = getLabel("round");
-    let humanScore = getLabel('win');
-    let computerScore = getLabel('loss');
-    let tieScore = getLabel('tie');
+    
+    let humanScore = getLabel('human-wins');
+    let computerScore = getLabel('hal-wins');
 
-    if (round <= 5) {
+    if (humanScore < 5 && computerScore < 5) {
         let result = playRound(getComputerChoice(), humanChoice)
 
         switch (result) {
             case 'win': {
-                setLabel("outcome", "You won")
+                setLabel("outcome", "You win")
                 humanScore++;
-                setLabel('win', humanScore);
+                setLabel('human-wins', humanScore);
                 break;
             }
             case 'lose': {
-                setLabel("outcome", "You lost")
+                setLabel("outcome", "HAL wins")
                 computerScore++;
-                setLabel('loss', computerScore);
+                setLabel('hal-wins', computerScore);
                 break;
             }
             case 'tie': {
-                setLabel("outcome", "Tied")
-                tieScore++;
-                setLabel('tie', tieScore);
+                setLabel("outcome", "tie")
                 break;
             }
             default: {
                 break;
             }
         }
-    } 
-    if (round === 5) {
+    }
+    if (humanScore == 5 || computerScore == 5) {
         if (humanScore > computerScore) {
-        setLabel('outcome', "YOU WON! \n" + humanScore + "-" + computerScore + "-" + tieScore);
+            setLabel('outcome', "YOU WON! \n" + humanScore + "-" + computerScore);
         } else if (humanScore < computerScore) {
-            setLabel('outcome', "You lost :( " + humanScore + "-" + computerScore + "-" + tieScore);
+            setLabel('outcome', "You lost :( " + humanScore + "-" + computerScore);
         } else {
-            setLabel('outcome', "Tied match \n  + humanScore + "-" + computerScore + "-" + tieScore");
+            setLabel('outcome', "Tied match \n"  + humanScore + "-" + computerScore);
         }
     }
-    
 }
 
 document.addEventListener("DOMContentLoaded", function() {
